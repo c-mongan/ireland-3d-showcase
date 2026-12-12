@@ -1,0 +1,34 @@
+Dublin city centre | Data notes
+
+Map data © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+
+The city.json database is available under the Open Database Licence 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+Download the complete adapted database in this directory as city.json.
+Individual contents are subject to the Database Contents Licence.
+https://opendatacommons.org/licenses/dbcl/1-0/
+
+Sources and changes
+
+The project used OpenStreetMap building footprints from the Geofabrik
+Ireland and Northern Ireland extract. It used the River Liffey boundary
+from OpenStreetMap relation 5736599 in the 20 October 2026 snapshot.
+https://download.geofabrik.de/europe/ireland-and-northern-ireland.html
+https://www.openstreetmap.org/relation/5736599
+
+This edition selects a central area, removes descriptive tags and converts
+longitude and latitude to local metres. The origin is 53.34633 N, 6.26310 W.
+Positive x points east and positive z points south. One degree corresponds
+to 66,580 m east or 111,300 m south. Coordinates are rounded to 0.1 m.
+The ten bridge spans and widths are approximate. The arch is illustrative.
+
+Each building entry contains the OSM identifier, source height in metres,
+source type and polygon rings. The first ring is the exterior. The other
+rings are holes. A building can have several polygons.
+
+height-tag   The source supplies a height.
+levels-tag   The model uses 3 metres per mapped level.
+estimated    The input has a 3 m placeholder. The viewer draws 10 m.
+
+This is a flat, simplified model. No survey accuracy is implied.
