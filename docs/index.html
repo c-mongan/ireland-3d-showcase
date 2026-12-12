@@ -1,53 +1,43 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dublin in 3D · The Liffey</title>
-  <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="style.css" />
-  <script type="importmap">
-    { "imports": { "three": "./vendor/three.module.min.js" } }
-  </script>
-  <body>
-    <main>
-      <canvas
-        aria-label="Interactive model of central Dublin. Drag to rotate, scroll to zoom, right-drag to pan."
-      ></canvas>
-      <header>
-        <div class="eyebrow"><i></i> IRELAND / 3D</div>
-        <h1>Dublin</h1>
-        <p>River Liffey · City centre</p>
-      </header>
-      <div id="tools">
-        <button id="reset" title="Reset view" aria-label="Reset view">↺</button>
-        <button id="closer" aria-label="Zoom in">+</button>
-        <button id="farther" aria-label="Zoom out">−</button>
-      </div>
-      <aside id="info" hidden>
-        <button id="close" aria-label="Close building details">×</button
-        ><strong id="height"></strong>
-        <p id="method"></p>
-        <a id="feature" target="_blank" rel="noopener"
-          >View on OpenStreetMap ↗</a
-        >
-      </aside>
-      <div id="status" role="status">Building Dublin…</div>
-      <footer>
-        <p id="hint">
-          Drag to orbit · Scroll to zoom · Select a building for height details
-        </p>
-        <nav aria-label="River viewpoints">
-          <button aria-pressed="true">Overview</button><button>Ha’penny</button
-          ><button>O’Connell</button><button>Custom House</button>
-        </nav>
-        <div class="credits">
-          Approximate heights · <a href="data/NOTICE.txt">Data notes</a> ·
-          <a href="https://www.openstreetmap.org/copyright"
-            >© OpenStreetMap contributors</a
-          >
-        </div>
-      </footer>
-    </main>
-    <script type="module" src="viewer.js"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09171d">
+<meta name="description" content="Explore 42,023 modelled buildings in central Dublin. Follow the River Liffey through five heritage stops in Three.js.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' blob: data:; img-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>Dublin · Ireland 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="city.css">
+</head>
+<body>
+<main id="map" aria-label="Dublin city model"></main>
+<header>
+<div class="identity"><b>í</b><div><h1>Dublin</h1><small>Baile Átha Cliath · The Liffey corridor</small></div></div>
+<button id="tour" aria-expanded="false" aria-controls="river">Explore the Liffey</button>
+<button id="style" aria-expanded="false" aria-controls="settings">Scene style</button>
+<button id="share">Share view</button>
+</header>
+<section id="settings" hidden aria-label="Scene style">
+<h2>Scene style</h2>
+<div id="looks"><button>Day</button><button>Dusk</button><button>Night</button><button>Model</button></div>
+<label><input id="windows" type="checkbox" checked> Generated façades</label>
+<label><input id="effects" type="checkbox" checked> Atmosphere &amp; bloom</label>
+<label><input id="detail" type="checkbox" checked> Liffey street detail</label>
+<p>Heights, windows and lighting are modelled. The river surface does not show live tides.</p>
+</section>
+<section id="river" hidden aria-label="Heritage tour">
+<small id="counter"></small><h2 id="landmark"></h2><p id="description"></p>
+<a id="inventory" target="_blank" rel="noopener noreferrer">NIAH record ↗</a>
+<div class="row"><button id="back">Previous</button><button id="next">Next stop</button></div>
+</section>
+<section id="inspect" hidden aria-label="Selected feature">
+<button id="close" aria-label="Close selection">×</button><h2 id="name"></h2><p id="feature"></p><small id="point"></small>
+</section>
+<div id="message" role="status"><span>Loading Dublin…</span> <button id="retry" hidden>Retry tiles</button></div>
+<footer>
+<nav aria-label="Dublin camera presets"><div id="presets"></div><button id="orbit">Orbit</button></nav>
+<div class="credits"><span id="count">42,023 modelled buildings</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors · ODbL</a><a href="sources.txt">Sources &amp; licences</a><a href="light.html">Light version</a></div>
+</footer>
+<script type="module" src="dublin.js"></script>
+</body></html>

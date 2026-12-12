@@ -40,7 +40,7 @@ test("the published geometry has only the documented fields and counts", () => {
   }
 });
 test("all static resources resolve below the project path", () => {
-  const html = read("index.html").toString();
+  const html = read("index.html").toString() + read("light.html").toString();
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (!/^(https:|data:)/.test(url)) {
       assert.doesNotMatch(url, /^(\/|\.\.)/);

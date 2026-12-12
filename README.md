@@ -1,57 +1,69 @@
 # Dublin in 3D
 
-[Explore the River Liffey](https://c-mongan.github.io/ireland-3d-showcase/) · [Watch the 12-second flight](https://c-mongan.github.io/ireland-3d-showcase/liffey.mp4)
+**[Open the full city](https://c-mongan.github.io/ireland-3d-showcase/)** · [Light version](https://c-mongan.github.io/ireland-3d-showcase/light.html) · [Sources and licences](docs/sources.txt)
 
-[![Central Dublin and the River Liffey, looking north across the bridges](docs/dublin.jpg)](https://c-mongan.github.io/ireland-3d-showcase/)
+[![View west along the River Liffey with textured buildings and bridges](docs/riverside.jpg)](https://c-mongan.github.io/ireland-3d-showcase/)
 
-Select a building to see where its height came from. The same view can contain a mapped height, an estimate based on floor count and a building with no recorded height. The inspector explains the difference and links to the original OpenStreetMap object.
+Start at the river and fly over central Dublin. The Three.js viewer streams a model with 42,023 building records. It includes the terrain, textured buildings, bridges, roads and water. Select a building to inspect its modelled height. Choose **Explore the Liffey** to visit five places with links to the National Inventory of Architectural Heritage.
 
-This standalone edition of Ireland 3D follows the Liffey through central Dublin. It includes 3,075 footprint polygons, ten simplified crossings and four camera positions. The geometry is local. The viewer needs no API key or tile server.
+## Controls
 
-## Explore
+| Action | Control |
+| --- | --- |
+| Move around | Drag to orbit, right-drag to pan and scroll to zoom. On touchscreens, pinch to zoom. |
+| Use the keyboard | Focus the map. Use the arrow keys to move and the plus and minus keys to zoom. |
+| Change the light | Open **Scene style**. Select Day, Dusk, Night or Model. Toggle generated façades, atmosphere and street details. |
+| Share a viewpoint | Select **Share view**. The link encodes the camera position and display settings. |
+| Reduce data use | Open the [light edition](https://c-mongan.github.io/ireland-3d-showcase/light.html). It uses 3,075 footprint polygons and flat ground. [Watch its 12-second preview](https://c-mongan.github.io/ireland-3d-showcase/liffey.mp4). |
 
-Drag to orbit. Scroll or pinch to zoom. Right-drag or use two fingers to pan. Select a viewpoint to move along the river. Use the reset arrow to return to the overview. The viewer respects the reduced motion setting.
+![Dusk over the Ha’penny Bridge in the original Three.js scene](docs/liffey.jpg)
 
-![A close view of the arched Ha’penny footbridge](docs/hapenny.jpg)
+## How the scene loads
+
+The browser loads a spatial index and requests the tiles that intersect the camera view. Twelve overview models cover the initial area. The renderer selects among three levels of detail for each of 144 grid cells. A shared texture cache limits repeated allocations. The full scene archive is about 362 MB. Moving through the city can transfer a substantial part of it.
+
+```mermaid
+flowchart TD
+  A[Camera position] --> B[3D Tiles index]
+  B --> C[Overview or detail tiles]
+  C --> D[Browser gzip decompression]
+  D --> E[Meshopt and glTF decoding]
+  F[Shared textures] --> G[Three.js scene]
+  E --> G
+  G --> H[Building selection and height source]
+  I[Local heritage and river data] --> G
+```
+
+[The scene renderer](src/dublin/DublinScene.ts) converts the earth-centred tile coordinates into a local frame. It applies the river surface and rail bridge adjustments, lighting and optional procedural façades. [The page controls](src/main.ts) connect it to the static dataset. The viewer uses no API key or application server.
 
 ## Run locally
 
-Use Python 3 and a browser with WebGL 2.
+Use a current browser with WebGL 2 and DecompressionStream. The repository includes the compiled viewer and its data.
 
 ```sh
-git clone https://github.com/c-mongan/ireland-3d-showcase.git
+git clone --depth 1 https://github.com/c-mongan/ireland-3d-showcase.git
 cd ireland-3d-showcase
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the viewer](http://127.0.0.1:8000/). The browser loads JavaScript modules over HTTP. Opening the HTML file directly will fail. Run `node --test` with Node.js 22 or later to check the data and release files.
+Open [the viewer](http://127.0.0.1:8000/). To rebuild the JavaScript, use Node.js 22 or later.
 
-## How it works
-
-```mermaid
-flowchart TD
-  A[OpenStreetMap extract] --> B[Local coordinates in city.json]
-  B --> C[Building footprints and heights]
-  B --> D[River polygon and bridge spans]
-  C --> E[Single building mesh]
-  E --> F[Three.js scene]
-  D --> F
-  F --> G[Selected triangle]
-  G --> H[Footprint ID and height source]
+```sh
+npm ci
+npm run build
+npm test
 ```
 
-[model.js](docs/model.js) extrudes each polygon and preserves courtyard holes. It combines all building triangles in one mesh. A lookup table connects each triangle to its source row. [viewer.js](docs/viewer.js) uses that table to identify a selected building without keeping thousands of separate scene objects. It redraws the scene when the camera or selection changes.
+The tests walk the tile hierarchy, decompress each model, check its metadata fields and verify each texture against its content hash. GitHub Pages serves the docs directory. The stored .glb.bin files contain gzip streams. Serve them as ordinary binary files without a Content-Encoding header.
 
-| Height source | Polygons | Display rule                    |
-| ------------- | -------: | ------------------------------- |
-| Mapped height |       29 | Use the tagged metres           |
-| Floor count   |    1,333 | Use 3 m per level               |
-| Neither tag   |    1,713 | Show a uniform 10 m placeholder |
+## Scope and credits
 
-This is a visual study of a small area. The ground is flat. Bridge dimensions, colours and untagged heights are illustrative. The scene omits detailed roofs, live transport and the wider island atlas.
+The scene covers central Dublin. Missing heights are estimated. Generated façades, bridge clearances, river levels and lighting are illustrative. This edition has no live feeds or wider island atlas.
 
-## Sources and licences
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via Geofabrik. The [adapted database](docs/scene) is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The scene uses OSM2World and its CC0 default style.
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), via [Geofabrik](https://download.geofabrik.de/europe/ireland-and-northern-ireland.html). The [complete adapted database](docs/data/city.json) is available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). See [data notes](docs/data/NOTICE.txt) for coordinates and processing details.
+Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
-The project code uses the [MIT licence](LICENSE). The [Three.js licence](docs/vendor/LICENSE) covers the bundled Three.js 0.180.0 modules and OrbitControls. The images and video show this model with OpenStreetMap attribution.
+Tour records © Government of Ireland, National Inventory of Architectural Heritage, Department of Housing, Local Government and Heritage. Selected and summarised under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The [MIT licence](LICENSE) covers the application code. See [source notes](docs/sources.txt) for data, attribution and third-party terms, including the sky, fog and façade work adapted from Yong Su’s Tokyo project.

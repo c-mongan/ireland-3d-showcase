@@ -1,0 +1,57 @@
+:root{color-scheme:dark;font:15px/1.45 system-ui,sans-serif;--a:#9debe0;--paper:#061116f2;--line:#ffffff30}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#abc4d4,#ededdd);color:#f7fbff;overflow:hidden}
+main,canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+header,section,nav,#message,.credits,.dublin-tour-locator{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px #0001}
+header,nav,.identity,.row,#looks,#presets,.credits{display:flex;align-items:center;gap:6px}
+header{left:16px;top:16px;padding:8px;max-width:calc(100% - 32px)}
+.identity{gap:12px;padding-right:24px}
+b{font:700 33px Georgia;color:var(--a);border:1px solid var(--line);width:44px;text-align:center;line-height:42px}
+h1,h2,p{margin:0}
+h1{font-size:21px;line-height:1.15;letter-spacing:-.04em}
+h2{font-size:19px;margin:6px 0 12px}
+small,p,.credits{color:#ccd6db}
+small{font-size:12px}
+p{margin:10px 0;font-size:14px}
+button,a{color:inherit;cursor:pointer;font:inherit}
+button{border:1px solid var(--line);background:transparent;padding:9px 13px;border-radius:5px;min-height:42px}
+button:hover,a:hover{color:var(--a)}
+button[aria-pressed=true],button[aria-expanded=true],#next{background:var(--a);color:#09282a}
+:focus-visible{outline:3px solid #ffc678}
+[hidden]{display:none!important}
+section{left:16px;top:90px;padding:16px;width:min(350px,calc(100% - 32px));max-height:calc(100dvh - 222px);overflow:auto;overflow-wrap:anywhere}
+label{display:block;padding:7px 0;cursor:pointer}
+input{accent-color:var(--a);width:17px;height:17px;vertical-align:middle}
+#looks button{flex:1;padding:8px 5px}
+#looks{margin-bottom:12px}
+#close{float:right;font-size:20px;line-height:1}
+.row{margin-top:15px;justify-content:space-between}
+#inventory{color:var(--a)}
+#message{top:18px;right:16px;max-width:320px;padding:10px 15px}
+footer{position:absolute;bottom:0;left:0;right:0;display:grid;justify-items:center;gap:10px;pointer-events:none}
+nav,.credits{position:static;pointer-events:auto}
+nav{padding:7px;max-width:calc(100% - 20px)}
+.credits{padding:6px 12px max(6px,env(safe-area-inset-bottom));border-radius:6px 6px 0 0;font-size:12px;gap:4px 16px;flex-wrap:wrap;justify-content:center}
+.dublin-tour-locator{top:0;left:0;display:grid;text-align:center;pointer-events:auto;max-width:190px}
+.dublin-tour-locator span{font-size:11px;color:var(--a)}
+@media(max-width:1020px){#message{top:auto;bottom:120px;right:10px}}
+@media(max-width:700px){
+header{top:8px;left:8px;right:8px;max-width:none;flex-wrap:wrap}
+.identity{width:100%;padding:0}
+.identity b{width:36px;line-height:36px}
+header button,nav button{font-size:13px;flex:auto;padding:6px}
+section{top:119px;left:8px;width:calc(100% - 16px);max-height:calc(100dvh - 295px)}
+#presets{display:contents}
+nav{display:grid;grid-template-columns:repeat(3,1fr);width:min(440px,96%);gap:3px;padding:4px}
+#message{bottom:165px;font-size:13px}
+.credits{font-size:10px;gap:3px 10px}
+#count{display:none}
+footer{gap:5px}
+}
+@media(max-height:500px){
+header{top:5px;left:5px;width:auto;right:auto}
+.identity,#count{display:none}
+nav{display:flex;width:auto;padding:3px}
+section{top:74px;max-height:calc(100dvh - 165px)}
+#message{bottom:92px}
+}

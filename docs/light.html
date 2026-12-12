@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dublin in 3D · The Liffey</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+  <body>
+    <main>
+      <canvas
+        aria-label="Interactive model of central Dublin. Drag to rotate, scroll to zoom, right-drag to pan."
+      ></canvas>
+      <header>
+        <div class="eyebrow"><i></i> IRELAND / 3D</div>
+        <h1>Dublin</h1>
+        <p>River Liffey · City centre</p>
+      </header>
+      <div id="tools">
+        <button id="reset" title="Reset view" aria-label="Reset view">↺</button>
+        <button id="closer" aria-label="Zoom in">+</button>
+        <button id="farther" aria-label="Zoom out">−</button>
+      </div>
+      <aside id="info" hidden>
+        <button id="close" aria-label="Close building details">×</button
+        ><strong id="height"></strong>
+        <p id="method"></p>
+        <a id="feature" target="_blank" rel="noopener"
+          >View on OpenStreetMap ↗</a
+        >
+      </aside>
+      <div id="status" role="status">Building Dublin…</div>
+      <footer>
+        <p id="hint">
+          Drag to orbit · Scroll to zoom · Select a building for height details
+        </p>
+        <nav aria-label="River viewpoints">
+          <button aria-pressed="true">Overview</button><button>Ha’penny</button
+          ><button>O’Connell</button><button>Custom House</button>
+        </nav>
+        <div class="credits">
+          Approximate heights · <a href="data/NOTICE.txt">Data notes</a> ·
+          <a href="https://www.openstreetmap.org/copyright"
+            >© OpenStreetMap contributors</a
+          >
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="viewer.js"></script>
+  </body>
+</html>

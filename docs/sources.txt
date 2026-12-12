@@ -1,0 +1,52 @@
+Dublin · Ireland 3D
+
+The map uses data © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+
+The city database, including the geometry, feature tables, river outline,
+bridge geometry and street details derived from OpenStreetMap, is available
+under the Open Database Licence 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+https://opendatacommons.org/licenses/dbcl/1-0/
+
+Download the complete adapted database in docs/scene and the source geometry
+in src/dublin/*.json from the public repository.
+https://github.com/c-mongan/ireland-3d-showcase
+The .glb.bin files are standard gzip streams. Decompress each once to obtain
+the corresponding .glb. The indices use the uncompressed names. All levels
+of detail and the shared textures are included.
+
+The source is the Geofabrik Ireland and Northern Ireland extract of
+20 October 2026. A bounded Dublin extract was converted with OSM2World
+f6518b35117cf7864e9c6f68c3b303a006e27b8f. The scene uses generated geometry,
+estimates for missing heights and textures from the CC0 default style.
+https://download.geofabrik.de/europe/ireland-and-northern-ireland.html
+https://github.com/tordanik/OSM2World-default-style/tree/81ade9bf9793181774891548ac29448f366efd3c
+
+Terrain produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and
+© Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by
+the European Union and ESA; all rights reserved.
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+Heights use a surface model and EGM2008 conversion. This is a visualisation.
+Water level, ground, bridge clearances and building heights are approximate.
+
+National Inventory of Architectural Heritage
+Copyright Government of Ireland. The Department of Housing, Local Government
+and Heritage, National Inventory of Architectural Heritage created the
+dataset. Five records were selected and summarised for the Liffey tour.
+Changes include camera positions and shortened descriptions.
+https://data.gov.ie/dataset/national-inventory-of-architectural-heritage-niah-national-dataset
+https://creativecommons.org/licenses/by/4.0/
+
+Code and dependencies
+Application code uses the MIT licence in the repository root.
+Three.js 0.180.0 uses the MIT licence in vendor/LICENSE.
+3D Tiles Renderer 0.5.3 uses the Apache 2.0 licence.
+Postprocessing 6.39.5 uses the zlib licence.
+The meshoptimizer decoder and fflate use the MIT licence.
+The sky, fog, water and facade effects adapt Yong Su's MIT-licensed Tokyo
+project. See src/dublin/vendor/tokyo/README.md for the changes.
+https://github.com/jeantimex/tokyo/tree/1984760653e4800adeadcb3505b1e92347415dc3
+Additional licence texts are in docs/licenses and dublin.js.LEGAL.txt.
+
+The light edition has separate data notes in data/NOTICE.txt.

@@ -1,0 +1,17 @@
+{
+  "name": "ireland-3d-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=esm --minify --legal-comments=linked --target=es2022 --outfile=docs/dublin.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "3d-tiles-renderer": "0.5.3",
+    "postprocessing": "6.39.5",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
